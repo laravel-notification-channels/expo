@@ -107,16 +107,15 @@ final class ExpoMessage implements Arrayable, JsonSerializable
     private ?string $categoryId = null;
 
     /**
-     * Identifier shared by notifications that supersede one another.
-     * While the device is offline, only the latest message with a given identifier is kept for delivery.
-     * On iOS, it also replaces a notification with the same identifier that is already displayed.
-     * On Android, use the tag for that.
+     * ID shared by notifications that replace one another.
+     * On iOS, the new notification replaces the displayed one with the same ID. On Android, use the tag for that.
+     * If the device is offline, only the latest notification with the same ID is delivered, on both platforms.
      */
     private ?string $collapseId = null;
 
     /**
-     * Identifier used to replace a notification that is already displayed.
-     * If a notification with the same tag is being shown, the new one takes its place.
+     * Tag shared by notifications that replace one another.
+     * The new notification replaces the displayed one with the same tag. On iOS, use the collapse ID for that.
      *
      * Android only.
      */
@@ -242,7 +241,7 @@ final class ExpoMessage implements Arrayable, JsonSerializable
     }
 
     /**
-     * Set the identifier shared by notifications that supersede one another.
+     * Set the ID shared by notifications that replace one another.
      *
      * @throws InvalidArgumentException
      *
@@ -446,7 +445,7 @@ final class ExpoMessage implements Arrayable, JsonSerializable
     }
 
     /**
-     * Set the identifier used to replace a notification that is already displayed.
+     * Set the tag shared by notifications that replace one another.
      *
      * @throws InvalidArgumentException
      *

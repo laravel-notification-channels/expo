@@ -341,7 +341,12 @@ channelId(string $value)
 
 ### Collapse ID
 
-Sets the identifier shared by notifications that supersede one another. While the device is offline, only the latest message with a given identifier is kept for delivery. On iOS, it also replaces a notification with the same identifier that is already displayed.
+Sets the ID shared by notifications that replace one another.
+
+- **iOS**: the new notification replaces the displayed one with the same ID.
+- **Android**: displayed notifications are not replaced, use the [tag](#tag-android) for that.
+
+If the device is offline, only the latest notification with the same ID is delivered, on both platforms.
 
 ```php
 collapseId(string $value)
@@ -349,9 +354,6 @@ collapseId(string $value)
 
 > [!NOTE]
 > The value must not be empty.
-
-> [!NOTE]
-> To replace a displayed notification on both platforms, set the [tag](#tag-android) as well.
 
 ### JSON data
 
@@ -424,7 +426,7 @@ subtitle(string $value)
 
 ### Tag (Android)
 
-Sets the identifier used to replace a notification that is already displayed. If a notification with the same tag is being shown, the new one takes its place.
+Sets the tag shared by notifications that replace one another. The new notification replaces the displayed one with the same tag. On iOS, use the [collapse ID](#collapse-id) for that.
 
 ```php
 tag(string $value)
