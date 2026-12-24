@@ -107,6 +107,22 @@ final class ExpoMessage implements Arrayable, JsonSerializable
     private ?string $categoryId = null;
 
     /**
+     * Identifier shared by notifications that supersede one another.
+     * While the device is offline, only the latest message with a given identifier is kept for delivery.
+     * On iOS, it also replaces a notification with the same identifier that is already displayed.
+     * On Android, use the tag for that.
+     */
+    private ?string $collapseId = null;
+
+    /**
+     * Identifier used to replace a notification that is already displayed.
+     * If a notification with the same tag is being shown, the new one takes its place.
+     *
+     * Android only.
+     */
+    private ?string $tag = null;
+
+    /**
      * Specifies whether this notification can be intercepted by the client app.
      * In Expo Go, this defaults to true, and if you change that to false, you may experience issues.
      * In standalone and bare apps, this defaults to false.
@@ -221,6 +237,24 @@ final class ExpoMessage implements Arrayable, JsonSerializable
         }
 
         $this->channelId = $value;
+
+        return $this;
+    }
+
+    /**
+     * Set the identifier shared by notifications that supersede one another.
+     *
+     * @throws InvalidArgumentException
+     *
+     * @see ExpoMessage::$collapseId
+     */
+    public function collapseId(string $value): self
+    {
+        if (empty($value)) {
+            throw new InvalidArgumentException('The collapseId must not be empty.');
+        }
+
+        $this->collapseId = $value;
 
         return $this;
     }
@@ -407,6 +441,24 @@ final class ExpoMessage implements Arrayable, JsonSerializable
         }
 
         $this->subtitle = $value;
+
+        return $this;
+    }
+
+    /**
+     * Set the identifier used to replace a notification that is already displayed.
+     *
+     * @throws InvalidArgumentException
+     *
+     * @see ExpoMessage::$tag
+     */
+    public function tag(string $value): self
+    {
+        if (empty($value)) {
+            throw new InvalidArgumentException('The tag must not be empty.');
+        }
+
+        $this->tag = $value;
 
         return $this;
     }

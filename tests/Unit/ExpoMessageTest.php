@@ -106,6 +106,25 @@ final class ExpoMessageTest extends TestCase
     }
 
     #[Test]
+    public function it_can_set_a_collapse_id(): void
+    {
+        $msg = ExpoMessage::create()->collapseId($value = 'order-1337');
+
+        ['collapseId' => $collapseId] = $msg->toArray();
+
+        $this->assertSame($value, $collapseId);
+    }
+
+    #[Test]
+    public function it_doesnt_allow_an_empty_collapse_id(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('The collapseId must not be empty.');
+
+        ExpoMessage::create()->collapseId('');
+    }
+
+    #[Test]
     public function it_can_set_the_json_data(): void
     {
         $msgA = ExpoMessage::create()->data($value = ['laravel' => 'framework']);
@@ -280,6 +299,25 @@ final class ExpoMessageTest extends TestCase
         $this->expectExceptionMessage('The subtitle must not be empty.');
 
         ExpoMessage::create()->subtitle('');
+    }
+
+    #[Test]
+    public function it_can_set_a_tag(): void
+    {
+        $msg = ExpoMessage::create()->tag($value = 'order-1337');
+
+        ['tag' => $tag] = $msg->toArray();
+
+        $this->assertSame($value, $tag);
+    }
+
+    #[Test]
+    public function it_doesnt_allow_an_empty_tag(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('The tag must not be empty.');
+
+        ExpoMessage::create()->tag('');
     }
 
     #[Test]

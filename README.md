@@ -283,12 +283,14 @@ The `ExpoMessage` class contains the following methods for defining the message 
 - [Body](#body)
 - [Category ID](#category-id)
 - [Channel ID (Android)](#channel-id-android)
+- [Collapse ID](#collapse-id)
 - [JSON data](#json-data)
 - [Expiration](#expiration)
 - [Mutable content (iOS)](#mutable-content-ios)
 - [Notification sound (iOS)](#notification-sound-ios)
 - [Priority](#priority)
 - [Subtitle (iOS)](#subtitle-ios)
+- [Tag (Android)](#tag-android)
 - [Title](#title)
 - [TTL (Time to live)](#ttl-time-to-live)
 
@@ -336,6 +338,20 @@ channelId(string $value)
 
 > [!NOTE]
 > The value must not be empty.
+
+### Collapse ID
+
+Sets the identifier shared by notifications that supersede one another. While the device is offline, only the latest message with a given identifier is kept for delivery. On iOS, it also replaces a notification with the same identifier that is already displayed.
+
+```php
+collapseId(string $value)
+```
+
+> [!NOTE]
+> The value must not be empty.
+
+> [!NOTE]
+> To replace a displayed notification on both platforms, set the [tag](#tag-android) as well.
 
 ### JSON data
 
@@ -401,6 +417,17 @@ Sets the subtitle to display in the notification below the title.
 
 ```php
 subtitle(string $value)
+```
+
+> [!NOTE]
+> The value must not be empty.
+
+### Tag (Android)
+
+Sets the identifier used to replace a notification that is already displayed. If a notification with the same tag is being shown, the new one takes its place.
+
+```php
+tag(string $value)
 ```
 
 > [!NOTE]
